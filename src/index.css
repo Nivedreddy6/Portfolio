@@ -4690,3 +4690,273 @@ body::before {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   VISIONOS ULTRA-SPATIAL DEPTH & OPTICS ENHANCEMENTS
+   ========================================================================== */
+
+:root {
+  --scene-px: 0;
+  --scene-py: 0;
+  --spatial-glass-sheen: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    rgba(99, 102, 241, 0.05) 100%
+  );
+  --spatial-glass-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 55px -16px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --spatial-glass-rim-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(168, 85, 247, 0.25),
+    0 36px 80px -18px rgba(0, 0, 0, 0.88),
+    0 0 38px rgba(99, 102, 241, 0.26);
+}
+
+/* Dark translucent spatial scrollbars */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.4) rgba(8, 8, 16, 0.85);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 8, 16, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.55), rgba(168, 85, 247, 0.45));
+  border-radius: 999px;
+  border: 2px solid rgba(8, 8, 16, 0.9);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.85), rgba(192, 132, 252, 0.75));
+}
+
+/* Mouse-parallax volumetric aurora & spatial grid depth */
+.background-glow {
+  transform: translate3d(
+    calc(var(--scene-px) * -28px),
+    calc(var(--scene-py) * -22px),
+    0
+  );
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+body::before {
+  transform: translate3d(
+    calc(var(--scene-px) * 14px),
+    calc(var(--scene-py) * 10px),
+    0
+  );
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 88% 85%, rgba(168, 85, 247, 0.12), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(99, 102, 241, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+  background-position: 0 0, 0 0, 0 0, 21px 21px;
+  opacity: 0.9;
+}
+
+/* Spatial forward-window arrival transition when switching dock tabs */
+.tab-content {
+  animation: spatial-window-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center top;
+}
+
+@keyframes spatial-window-enter {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translateY(22px) translateZ(-45px) scale(0.98);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) translateY(0) translateZ(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Upgraded VisionOS Floating Dock Optics */
+.spatial-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(18, 18, 30, 0.62) 100%
+  ) !important;
+  backdrop-filter: blur(40px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(220%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -12px rgba(0, 0, 0, 0.8),
+    0 0 32px rgba(99, 102, 241, 0.18) !important;
+}
+
+.spatial-dock-item--active {
+  transform: translateZ(10px) scale(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 20px rgba(99, 102, 241, 0.45) !important;
+}
+
+/* Double-rim frosted refraction + cursor-tracking specular spotlight on cards */
+.project-card,
+.cert-card,
+.achievement-card,
+.about-metric-card,
+.detail-column-card,
+.skills-category,
+.contact-form-panel {
+  background-image: var(--spatial-glass-sheen) !important;
+  box-shadow: var(--spatial-glass-rim) !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-card .project-visual {
+  border-radius: 23px 23px 0 0;
+  overflow: hidden;
+}
+
+.project-card::before,
+.cert-card::before,
+.achievement-card::before,
+.about-metric-card::before,
+.detail-column-card::before,
+.skills-category::before,
+.contact-form-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    420px circle at var(--spatial-mouse-x, 50%) var(--spatial-mouse-y, 50%),
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(129, 140, 248, 0.11) 28%,
+    rgba(168, 85, 247, 0.04) 50%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  mix-blend-mode: screen;
+}
+
+.project-card:hover::before,
+.cert-card:hover::before,
+.achievement-card:hover::before,
+.about-metric-card:hover::before,
+.detail-column-card:hover::before,
+.skills-category:hover::before,
+.contact-form-panel:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover,
+.cert-card:hover,
+.achievement-card:hover,
+.about-metric-card:hover,
+.detail-column-card:hover,
+.skills-category:hover,
+.contact-form-panel:hover {
+  box-shadow: var(--spatial-glass-rim-hover) !important;
+}
+
+/* 3D Z-axis depth pop for inner card planes */
+.project-card .project-visual,
+.project-card .project-content {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-visual {
+  transform: translateZ(18px);
+}
+
+.project-card:hover .project-tech {
+  transform: translateZ(16px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-title {
+  transform: translateZ(24px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-links {
+  transform: translateZ(26px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Project & Certificate Modal: sticky accessible close button */
+.project-modal-card {
+  background-image: var(--spatial-glass-sheen) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 45px 100px -15px rgba(0, 0, 0, 0.92),
+    0 0 60px rgba(99, 102, 241, 0.28) !important;
+}
+
+.project-modal-card .modal-close-btn {
+  position: sticky !important;
+  top: 14px !important;
+  align-self: flex-end !important;
+  margin: 14px 14px -54px 0 !important;
+  flex-shrink: 0 !important;
+  z-index: 200 !important;
+  pointer-events: auto !important;
+  color: #f8fafc !important;
+  background: rgba(15, 15, 28, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Mobile hamburger button crisp circular alignment */
+@media (max-width: 768px) {
+  .spatial-dock {
+    padding: 4px !important;
+    border-radius: 9999px !important;
+  }
+  .spatial-hamburger {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 9px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+  }
+  .spatial-hamburger span {
+    width: 18px !important;
+  }
+  .spatial-hamburger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg) !important;
+  }
+  .spatial-hamburger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-glow,
+  body::before,
+  .tab-content {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+}

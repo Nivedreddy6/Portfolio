@@ -473,23 +473,56 @@ function App() {
     // Dynamic 3D tilt calculation
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    const maxTilt = 10;
+    const maxTilt = 11;
     const rotateX = (-(y - centerY) / centerY * maxTilt).toFixed(2);
     const rotateY = ((x - centerX) / centerX * maxTilt).toFixed(2);
     
     card.style.setProperty('--spatial-rotate-x', `${rotateX}deg`);
     card.style.setProperty('--spatial-rotate-y', `${rotateY}deg`);
     card.style.transition = 'none';
-    card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(14px)`;
+    card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(18px)`;
   };
 
   const handleCardMouseLeave = (e) => {
     const card = e.currentTarget;
-    card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease';
-    card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+    card.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease';
+    card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
     card.style.setProperty('--spatial-rotate-x', '0deg');
     card.style.setProperty('--spatial-rotate-y', '0deg');
   };
+
+  // --- Global Spatial Ambient Parallax & Escape Key Modal Close ---
+  useEffect(() => {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let rafId = null;
+
+    const handleScenePointerMove = (e) => {
+      if (prefersReduced) return;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const px = ((e.clientX / window.innerWidth) - 0.5) * 2;
+        const py = ((e.clientY / window.innerHeight) - 0.5) * 2;
+        document.documentElement.style.setProperty('--scene-px', px.toFixed(3));
+        document.documentElement.style.setProperty('--scene-py', py.toFixed(3));
+      });
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        setSelectedCertificate(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('pointermove', handleScenePointerMove, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', handleScenePointerMove);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   // --- Contact Form Submission Handler ---
   const handleFormSubmit = (e) => {
@@ -1831,12 +1864,14 @@ function App() {
                     <rect x="-26" y="18" width="52" height="14" rx="3" fill="#0f172a" stroke="rgba(255,255,255,0.1)" strokeWidth="0.8"/>
                     <text x="0" y="28" textAnchor="middle" fill="#cbd5e1" fontSize="7" fontFamily="Inter" fontWeight="600">Customer</text>
                   </g>
-                  <g className="svg-float-element" transform="translate(60, 85)">
-                    <rect x="0" y="0" width="135" height="42" rx="8" fill="rgba(15, 23, 42, 0.9)" stroke="#f97316" strokeWidth="1.2"/>
-                    <circle cx="16" cy="18" r="8" fill="url(#zapGlow)"/>
-                    <text x="16" y="22" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">✨</text>
-                    <text x="32" y="16" fill="#fb923c" fontSize="8" fontFamily="Outfit" fontWeight="700">BiteBot (Gemini AI)</text>
-                    <text x="32" y="30" fill="#e2e8f0" fontSize="7" fontFamily="Inter">ETA 14 min • Route optimal</text>
+                  <g transform="translate(60, 82)">
+                    <g className="svg-float-element">
+                      <rect x="0" y="0" width="135" height="42" rx="8" fill="rgba(15, 23, 42, 0.9)" stroke="#f97316" strokeWidth="1.2"/>
+                      <circle cx="16" cy="18" r="8" fill="url(#zapGlow)"/>
+                      <text x="16" y="22" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">✨</text>
+                      <text x="32" y="16" fill="#fb923c" fontSize="8" fontFamily="Outfit" fontWeight="700">BiteBot (Gemini AI)</text>
+                      <text x="32" y="30" fill="#e2e8f0" fontSize="7" fontFamily="Inter">ETA 14 min • Route optimal</text>
+                    </g>
                   </g>
                 </svg>
               </div>
@@ -1937,12 +1972,14 @@ function App() {
                   <g transform="translate(168, 58)">
                     <rect x="0" y="0" width="64" height="135" rx="6" fill="rgba(16, 185, 129, 0.06)" stroke="rgba(16, 185, 129, 0.3)" strokeWidth="1.2"/>
                     <text x="32" y="14" textAnchor="middle" fill="#34d399" fontSize="7.5" fontFamily="Outfit" fontWeight="700">INTERVIEW (3)</text>
-                    <g className="svg-float-element" transform="translate(5, 24)">
-                      <rect x="0" y="0" width="54" height="46" rx="5" fill="rgba(15, 23, 42, 0.9)" stroke="#10b981" strokeWidth="1.5"/>
-                      <rect x="6" y="8" width="34" height="4" rx="2" fill="#6ee7b7"/>
-                      <rect x="6" y="16" width="24" height="3" rx="1.5" fill="#94a3b8"/>
-                      <rect x="6" y="26" width="42" height="13" rx="3" fill="rgba(16, 185, 129, 0.2)"/>
-                      <text x="27" y="35" textAnchor="middle" fill="#a7f3d0" fontSize="6.5" fontFamily="Inter" fontWeight="700">📅 CONFIRMED</text>
+                    <g transform="translate(5, 24)">
+                      <g className="svg-float-element">
+                        <rect x="0" y="0" width="54" height="46" rx="5" fill="rgba(15, 23, 42, 0.9)" stroke="#10b981" strokeWidth="1.5"/>
+                        <rect x="6" y="8" width="34" height="4" rx="2" fill="#6ee7b7"/>
+                        <rect x="6" y="16" width="24" height="3" rx="1.5" fill="#94a3b8"/>
+                        <rect x="6" y="26" width="42" height="13" rx="3" fill="rgba(16, 185, 129, 0.2)"/>
+                        <text x="27" y="35" textAnchor="middle" fill="#a7f3d0" fontSize="6.5" fontFamily="Inter" fontWeight="700">📅 CONFIRMED</text>
+                      </g>
                     </g>
                     <rect x="6" y="78" width="52" height="26" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
                     <rect x="10" y="84" width="28" height="4" rx="2" fill="#cbd5e1"/>
@@ -2240,7 +2277,8 @@ function App() {
                   </g>
 
                   {/* Top Floating Dashboard Window (representing Management system UI) */}
-                  <g className="svg-float-element-delayed" transform="translate(180, 25)">
+                  <g transform="translate(180, 25)">
+                    <g className="svg-float-element-delayed">
                     <rect x="0" y="0" width="180" height="110" rx="12" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5" />
                     <rect x="0" y="0" width="180" height="20" rx="12" fill="rgba(99, 102, 241, 0.12)" />
                     
@@ -2269,6 +2307,7 @@ function App() {
                     <g className="search-row-group search-row-group-3">
                       <rect x="12" y="92" width="156" height="12" rx="3" fill="rgba(255, 255, 255, 0.02)" className="search-row search-row-3" />
                       <rect x="18" y="96" width="70" height="4" rx="2" fill="rgba(255,255,255,0.3)" className="search-row-bar search-row-3" />
+                    </g>
                     </g>
                   </g>
 
@@ -2925,7 +2964,12 @@ function App() {
       {selectedProject && (
         <div className="project-modal-backdrop" onClick={() => setSelectedProject(null)}>
           <div className="project-modal-card glass-card animate-fade-in" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setSelectedProject(null)}>
+            <button
+              type="button"
+              aria-label="Close project details modal"
+              className="modal-close-btn"
+              onClick={() => setSelectedProject(null)}
+            >
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -3076,7 +3120,12 @@ function App() {
       {selectedCertificate && (
         <div className="project-modal-backdrop" onClick={() => setSelectedCertificate(null)}>
           <div className="project-modal-card glass-card animate-fade-in" style={{ maxWidth: '650px', padding: '1.5rem' }} onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setSelectedCertificate(null)}>
+            <button
+              type="button"
+              aria-label="Close certificate modal"
+              className="modal-close-btn"
+              onClick={() => setSelectedCertificate(null)}
+            >
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
