@@ -28,6 +28,21 @@ function App() {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const certificationsData = {
+    genai: {
+      title: "GenAI-Python Module Certification",
+      issuer: "Codegnan IT Solutions",
+      image: "/GenAI.png"
+    },
+    flask: {
+      title: "Flask Module Certification",
+      issuer: "Codegnan IT Solutions",
+      image: "/Flask.png"
+    },
+    dsa: {
+      title: "DSA-Python Module Certification",
+      issuer: "Codegnan IT Solutions",
+      image: "/DSA.png"
+    },
     python: {
       title: "Python Programming Certification",
       issuer: "Codegnan Training Institute",
@@ -46,7 +61,7 @@ function App() {
   };
 
   const handleCopyLink = () => {
-    const resumePath = `${window.location.origin}/Tamma%20Nived%20-%20Full%20Stack%20Developer.pdf`;
+    const resumePath = `${window.location.origin}/Tamma%20Nived%20Reddy%20-%20Full%20Stack%20Developer.pdf`;
     navigator.clipboard.writeText(resumePath);
     setCopySuccess(true);
     setTimeout(() => setCopySuccess(false), 2000);
@@ -56,6 +71,14 @@ function App() {
 
   // Static data backing the project detailed display modal
   const projectsData = {
+    omninote: {
+      title: "OmniNote AI: Multimodal Meeting Notes Summarizer",
+      githubUrl: "https://github.com/Nivedreddy6/Meeting-Notes-Summarizer-from-Audio",
+      problem: "Traditional meeting note workflows rely on fragile two-step speech-to-text and summarization pipelines, causing latency, lost vocal context, and privacy risks from storing raw audio on disk.",
+      solution: "Built a full-stack meeting intelligence app that sends raw audio directly to Google Gemini 2.5 Flash in a single pass. Developed a lightweight Node.js proxy handling audio uploads up to 100 MB in memory with no disk storage, enforcing a strict JSON schema, and offering 5 customizable meeting personas.",
+      technologies: ["React", "Node.js", "Vite", "Google Gemini 2.5 Flash", "Web Audio API", "Python"],
+      result: "Produced speaker diarization, sentiment analysis, and structured JSON output without a separate speech-to-text step, paired with a React front end featuring live audio visualization, action-item checklists, one-click PDF/Markdown export, a grounded Q&A copilot, and a headless Python CLI."
+    },
     pulse: {
       title: "Pulse Workspace – Enterprise Multi-Tenant SaaS Platform",
       githubUrl: "https://github.com/Nivedreddy6/PulseWorkspace-Enterprise-Multi-Tenant-SaaS-Platform",
@@ -737,7 +760,7 @@ function App() {
                   onMouseMove={handleCardMouseMove}
                   onMouseLeave={handleCardMouseLeave}
                 >
-                  <span className="achievement-num text-gradient-primary">2</span>
+                  <span className="achievement-num text-gradient-primary">6</span>
                   <span className="achievement-label">Core Certifications</span>
                 </div>
                 <div 
@@ -800,7 +823,7 @@ function App() {
                   onMouseMove={handleCardMouseMove}
                   onMouseLeave={handleCardMouseLeave}
                 >
-                  <span className="about-metric-num">2</span>
+                  <span className="about-metric-num">6</span>
                   <span className="about-metric-label">Core Certifications</span>
                 </div>
               </div>
@@ -911,7 +934,7 @@ function App() {
                     className="cert-card glass-card"
                     onMouseMove={handleCardMouseMove}
                     onMouseLeave={handleCardMouseLeave}
-                    onClick={() => setSelectedCertificate('python')}
+                    onClick={() => setSelectedCertificate('genai')}
                     style={{ cursor: 'pointer' }}
                   >
                     <div className="cert-badge-wrapper">
@@ -925,6 +948,75 @@ function App() {
                             <stop offset="100%" stopColor="#a855f7" />
                           </linearGradient>
                         </defs>
+                      </svg>
+                    </div>
+                    <div className="cert-info">
+                      <h3>GenAI-Python Certification</h3>
+                      <p className="cert-issuer">Codegnan IT Solutions</p>
+                      <button className="cert-btn">
+                        View Certificate
+                      </button>
+                    </div>
+                  </div>
+
+                  <div 
+                    className="cert-card glass-card"
+                    onMouseMove={handleCardMouseMove}
+                    onMouseLeave={handleCardMouseLeave}
+                    onClick={() => setSelectedCertificate('flask')}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <div className="cert-badge-wrapper">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="url(#badge-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="8" r="7" className="cert-medal" />
+                        <circle cx="12" cy="8" r="3" className="cert-medal-inner" />
+                        <path d="M8.21 13.89L7 23L12 20L17 23L15.79 13.88" className="cert-ribbon" />
+                      </svg>
+                    </div>
+                    <div className="cert-info">
+                      <h3>Flask Certification</h3>
+                      <p className="cert-issuer">Codegnan IT Solutions</p>
+                      <button className="cert-btn">
+                        View Certificate
+                      </button>
+                    </div>
+                  </div>
+
+                  <div 
+                    className="cert-card glass-card"
+                    onMouseMove={handleCardMouseMove}
+                    onMouseLeave={handleCardMouseLeave}
+                    onClick={() => setSelectedCertificate('dsa')}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <div className="cert-badge-wrapper">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="url(#badge-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="8" r="7" className="cert-medal" />
+                        <circle cx="12" cy="8" r="3" className="cert-medal-inner" />
+                        <path d="M8.21 13.89L7 23L12 20L17 23L15.79 13.88" className="cert-ribbon" />
+                      </svg>
+                    </div>
+                    <div className="cert-info">
+                      <h3>DSA-Python Certification</h3>
+                      <p className="cert-issuer">Codegnan IT Solutions</p>
+                      <button className="cert-btn">
+                        View Certificate
+                      </button>
+                    </div>
+                  </div>
+
+                  <div 
+                    className="cert-card glass-card"
+                    onMouseMove={handleCardMouseMove}
+                    onMouseLeave={handleCardMouseLeave}
+                    onClick={() => setSelectedCertificate('python')}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <div className="cert-badge-wrapper">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="url(#badge-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="8" r="7" className="cert-medal" />
+                        <circle cx="12" cy="8" r="3" className="cert-medal-inner" />
+                        <path d="M8.21 13.89L7 23L12 20L17 23L15.79 13.88" className="cert-ribbon" />
                       </svg>
                     </div>
                     <div className="cert-info">
@@ -1455,7 +1547,125 @@ function App() {
               <h2 className="section-title">Key <span>Projects</span></h2>
               <div className="projects-grid">
             
-            {/* Project 1: Pulse Workspace */}
+            {/* Project 1: OmniNote AI */}
+            <div 
+              className="project-card glass-card clickable-project-card"
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+              onClick={() => setSelectedProject('omninote')}
+            >
+              <div className="project-visual">
+                <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="omniGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#6366f1" stopOpacity="0.85"/>
+                      <stop offset="100%" stopColor="#a855f7" stopOpacity="0.85"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="25" y="18" width="350" height="184" rx="14" fill="rgba(15, 15, 30, 0.6)" stroke="rgba(99, 102, 241, 0.2)" strokeWidth="1.5"/>
+                  <line x1="25" y1="50" x2="375" y2="50" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
+                  <circle cx="45" cy="34" r="4" fill="#ef4444"/>
+                  <circle cx="58" cy="34" r="4" fill="#f59e0b"/>
+                  <circle cx="71" cy="34" r="4" fill="#10b981"/>
+                  <text x="95" y="38" fill="#a5b4fc" fontSize="10" fontFamily="Outfit" fontWeight="600" letterSpacing="0.8">OMNINOTE AI STUDIO</text>
+                  <rect x="276" y="26" width="84" height="16" rx="4" fill="rgba(168, 85, 247, 0.16)" stroke="rgba(168, 85, 247, 0.35)" strokeWidth="1"/>
+                  <text x="318" y="38" textAnchor="middle" fill="#c084fc" fontSize="8" fontFamily="Inter" fontWeight="600">SINGLE-PASS</text>
+
+                  {/* Live Audio Waveform Panel */}
+                  <g className="svg-float-element">
+                    <rect x="38" y="68" width="98" height="114" rx="8" fill="rgba(99, 102, 241, 0.08)" stroke="#6366f1" strokeWidth="1.2"/>
+                    <rect x="38" y="68" width="98" height="22" rx="8" fill="rgba(99, 102, 241, 0.22)"/>
+                    <text x="87" y="83" textAnchor="middle" fill="#e0e7ff" fontSize="8.5" fontFamily="Outfit" fontWeight="600">LIVE AUDIO</text>
+                    <rect className="omninote-bar omninote-bar-1" x="50" y="128" width="6" height="24" rx="3" fill="#6366f1"/>
+                    <rect className="omninote-bar omninote-bar-2" x="62" y="112" width="6" height="52" rx="3" fill="#818cf8"/>
+                    <rect className="omninote-bar omninote-bar-3" x="74" y="120" width="6" height="36" rx="3" fill="#a855f7"/>
+                    <rect className="omninote-bar omninote-bar-4" x="86" y="106" width="6" height="60" rx="3" fill="#c084fc"/>
+                    <rect className="omninote-bar omninote-bar-5" x="98" y="118" width="6" height="40" rx="3" fill="#a855f7"/>
+                    <rect className="omninote-bar omninote-bar-6" x="110" y="126" width="6" height="28" rx="3" fill="#818cf8"/>
+                  </g>
+
+                  {/* Flow Connectors */}
+                  <path d="M136 125 L168 125" stroke="#6366f1" strokeWidth="1.5" strokeDasharray="4 2"/>
+                  <path d="M136 125 L168 125" className="query-flow-dot" fill="none"/>
+                  <path d="M232 125 L264 125" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="4 2"/>
+                  <path d="M232 125 L264 125" className="query-flow-dot-purple" fill="none"/>
+
+                  {/* Gemini 2.5 Core */}
+                  <g className="omninote-sparkle">
+                    <circle cx="200" cy="125" r="30" fill="rgba(168, 85, 247, 0.14)" stroke="url(#omniGlow)" strokeWidth="1.6"/>
+                    <circle cx="200" cy="125" r="38" fill="none" stroke="rgba(99, 102, 241, 0.35)" strokeWidth="1" strokeDasharray="4 3"/>
+                    <path d="M200 107 C202 118, 207 123, 218 125 C207 127, 202 132, 200 143 C198 132, 193 127, 182 125 C193 123, 198 118, 200 107 Z" fill="#c084fc"/>
+                    <text x="200" y="177" textAnchor="middle" fill="#a5b4fc" fontSize="7.5" fontFamily="Outfit" fontWeight="600" letterSpacing="0.6">GEMINI 2.5</text>
+                  </g>
+
+                  {/* Structured JSON Notes Panel */}
+                  <g className="svg-float-element-delayed">
+                    <rect x="264" y="68" width="98" height="114" rx="8" fill="rgba(6, 182, 212, 0.06)" stroke="#06b6d4" strokeWidth="1.2"/>
+                    <rect x="264" y="68" width="98" height="22" rx="8" fill="rgba(6, 182, 212, 0.2)"/>
+                    <text x="313" y="83" textAnchor="middle" fill="#e0e7ff" fontSize="8.5" fontFamily="Outfit" fontWeight="600">JSON NOTES</text>
+                    <rect x="272" y="99" width="36" height="9" rx="4.5" fill="rgba(99, 102, 241, 0.35)"/>
+                    <rect x="312" y="99" width="42" height="9" rx="4.5" fill="rgba(168, 85, 247, 0.3)"/>
+                    <line x1="272" y1="118" x2="352" y2="118" stroke="rgba(255,255,255,0.22)" strokeWidth="3.5" strokeLinecap="round"/>
+                    <line x1="272" y1="130" x2="340" y2="130" stroke="rgba(255,255,255,0.14)" strokeWidth="3.5" strokeLinecap="round"/>
+                    <rect x="272" y="143" width="9" height="9" rx="2" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" strokeWidth="1"/>
+                    <line x1="286" y1="147.5" x2="350" y2="147.5" stroke="rgba(255,255,255,0.2)" strokeWidth="3" strokeLinecap="round"/>
+                    <rect x="272" y="159" width="9" height="9" rx="2" fill="rgba(6, 182, 212, 0.25)" stroke="#22d3ee" strokeWidth="1"/>
+                    <line x1="286" y1="163.5" x2="338" y2="163.5" stroke="rgba(255,255,255,0.14)" strokeWidth="3" strokeLinecap="round"/>
+                  </g>
+
+                  <circle cx="136" cy="125" r="3" fill="#6366f1"/>
+                  <circle cx="264" cy="125" r="3" fill="#a855f7"/>
+                </svg>
+              </div>
+              <div className="project-content">
+                <div className="project-tech">
+                  <span className="tech-pill">React</span>
+                  <span className="tech-pill">Node.js</span>
+                  <span className="tech-pill">Vite</span>
+                  <span className="tech-pill">Gemini 2.5 Flash</span>
+                  <span className="tech-pill">Web Audio API</span>
+                  <span className="tech-pill">Python</span>
+                </div>
+                <h3 className="project-title">
+                  OmniNote AI
+                </h3>
+                <p className="project-desc">
+                  Multimodal Meeting Notes Summarizer sending raw audio directly to Google Gemini 2.5 Flash in a single pass for speaker diarization, sentiment analysis, and structured JSON notes.
+                </p>
+                <ul className="project-bullets">
+                  <li>Built a full-stack meeting intelligence app that sends raw audio directly to Gemini in a single pass, producing speaker diarization, sentiment analysis, and structured JSON output without a separate speech-to-text step.</li>
+                  <li>Developed a lightweight Node.js proxy handling audio uploads up to 100 MB in memory with no disk storage, enforcing a strict JSON schema, and offering 5 customizable meeting personas.</li>
+                  <li>Delivered a React front end with live audio visualization, action-item checklists, one-click PDF/Markdown export, a grounded Q&amp;A copilot, and a headless Python CLI.</li>
+                </ul>
+                <div className="project-links" style={{ marginTop: '1.5rem', display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
+                  <button 
+                    className="btn-glow btn-primary"
+                    style={{ fontSize: '0.85rem', padding: '0.5rem 1.2rem', display: 'inline-flex', alignItems: 'center' }}
+                    onClick={(e) => { e.stopPropagation(); setSelectedProject('omninote'); }}
+                  >
+                    View Details
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '6px' }}>
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </button>
+                  <a 
+                    href="https://github.com/Nivedreddy6/Meeting-Notes-Summarizer-from-Audio" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="viewer-action-btn secondary"
+                    style={{ fontSize: '0.85rem', padding: '0.5rem 1rem', display: 'inline-flex', alignItems: 'center' }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    GitHub
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style={{ marginLeft: '6px' }}>
+                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 2: Pulse Workspace */}
             <div 
               className="project-card glass-card clickable-project-card"
               onMouseMove={handleCardMouseMove}
@@ -2147,7 +2357,7 @@ function App() {
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                       <polyline points="14 2 14 8 20 8" />
                     </svg>
-                    <span>Tamma Nived - Full Stack Developer.pdf</span>
+                    <span>Tamma Nived Reddy - Full Stack Developer.pdf</span>
                   </div>
                   
                   <div className="viewer-actions">
@@ -2166,7 +2376,7 @@ function App() {
                       </svg>
                       Print
                     </button>
-                    <a href="/Tamma%20Nived%20-%20Full%20Stack%20Developer.pdf" download="Tamma Nived - Full Stack Developer.pdf" className="viewer-action-btn primary">
+                    <a href="/Tamma%20Nived%20Reddy%20-%20Full%20Stack%20Developer.pdf" download="Tamma Nived Reddy - Full Stack Developer.pdf" className="viewer-action-btn primary">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                         <polyline points="7 10 12 15 17 10" />
@@ -2184,7 +2394,7 @@ function App() {
                     <div className="paper-header">
                       <h1>TAMMA NIVED REDDY</h1>
                       <div className="paper-subtitle" style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--accent-primary)', marginBottom: '0.35rem' }}>
-                        Full Stack Developer (Python | Django | React | Node.js | .NET Core)
+                        Full Stack Developer (React | Python | .NET Core | Generative AI)
                       </div>
                       <div className="contact-meta">
                         <span>Hyderabad, Telangana</span> | <span>+91 77026 18534</span> | <span>nivedreddy6@gmail.com</span>
@@ -2194,29 +2404,228 @@ function App() {
                       </div>
                     </div>
 
-                    {/* Section: Profile */}
+                    {/* Section: Professional Summary */}
                     <div className="paper-section">
                       <h2 className="section-heading">Professional Summary</h2>
                       <p className="summary-paragraph">
-                        Full Stack Developer with hands-on experience designing, developing, and shipping production web applications across Python, Flask, React, and MySQL. Proven track record delivering complete end-to-end solutions—from relational database architecture to scalable REST APIs and responsive modern user interfaces. Experienced in Agile team delivery, owning features from requirements through code reviews, and resolving production issues.
+                        Full Stack Developer with 6 months of internship experience building enterprise employee-management modules in .NET Core, Angular, and MySQL, plus independent projects in React, Flask, Node.js, and Generative AI. Comfortable across the stack: relational database design, secure REST APIs, responsive front ends, and multimodal AI integrations. Experienced in Agile sprints, code reviews, and bug fixing.
                       </p>
                     </div>
 
-                    {/* Section: Experience */}
+                    {/* Section: Technical Skills */}
                     <div className="paper-section">
-                      <h2 className="section-heading">Work Experience</h2>
-                      <div className="job-entry">
+                      <h2 className="section-heading">Technical Skills</h2>
+                      <div className="skills-row">
+                        <strong>Languages:</strong>
+                        <div className="skills-pills-container">
+                          <span className="skill-pill">Python</span>
+                          <span className="skill-pill">JavaScript (ES6+)</span>
+                          <span className="skill-pill">SQL</span>
+                        </div>
+                      </div>
+                      <div className="skills-row">
+                        <strong>Backend &amp; APIs:</strong>
+                        <div className="skills-pills-container">
+                          <span className="skill-pill">.NET Core</span>
+                          <span className="skill-pill">Flask</span>
+                          <span className="skill-pill">Node.js</span>
+                          <span className="skill-pill">REST APIs</span>
+                          <span className="skill-pill">RBAC</span>
+                          <span className="skill-pill">Google Gemini API</span>
+                        </div>
+                      </div>
+                      <div className="skills-row">
+                        <strong>Frontend:</strong>
+                        <div className="skills-pills-container">
+                          <span className="skill-pill">React.js</span>
+                          <span className="skill-pill">Angular</span>
+                          <span className="skill-pill">Redux Toolkit</span>
+                          <span className="skill-pill">React Router</span>
+                          <span className="skill-pill">HTML5</span>
+                          <span className="skill-pill">CSS3</span>
+                          <span className="skill-pill">Vite</span>
+                        </div>
+                      </div>
+                      <div className="skills-row">
+                        <strong>Databases:</strong>
+                        <div className="skills-pills-container">
+                          <span className="skill-pill">MySQL</span>
+                          <span className="skill-pill">Relational Modeling (3NF)</span>
+                          <span className="skill-pill">Stored Procedures</span>
+                          <span className="skill-pill">Triggers</span>
+                        </div>
+                      </div>
+                      <div className="skills-row">
+                        <strong>Tools &amp; Practices:</strong>
+                        <div className="skills-pills-container">
+                          <span className="skill-pill">Git</span>
+                          <span className="skill-pill">GitHub</span>
+                          <span className="skill-pill">Postman</span>
+                          <span className="skill-pill">Vercel</span>
+                          <span className="skill-pill">Visual Studio</span>
+                          <span className="skill-pill">VS Code</span>
+                          <span className="skill-pill">Agile/Scrum</span>
+                          <span className="skill-pill">Code Reviews</span>
+                        </div>
+                      </div>
+                      <div className="skills-row">
+                        <strong>Fundamentals:</strong>
+                        <div className="skills-pills-container">
+                          <span className="skill-pill">OOP</span>
+                          <span className="skill-pill">Data Structures &amp; Algorithms</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Section: Professional Experience */}
+                    <div className="paper-section">
+                      <h2 className="section-heading">Professional Experience</h2>
+                      <div className="job-entry" style={{ marginBottom: '1rem' }}>
                         <div className="entry-header">
-                          <span className="title">Full Stack Development Intern</span>
+                          <span className="title">Full Stack Development Intern, Inspiredge IT Solutions</span>
                           <span className="date">Nov 2025 – May 2026</span>
                         </div>
-                        <div className="company">Inspiredge IT Solutions</div>
                         <ul className="bullets">
-                          <li>Engineered employee-management modules using .NET Core, Angular, and MySQL, taking features through live deployment.</li>
-                          <li>Designed and built secure RESTful APIs and service layers in .NET Core with role-based authentication and data access.</li>
-                          <li>Built Angular reactive forms, reusable dashboard components, and client-side validation routines, improving workflow data integrity.</li>
-                          <li>Developed and tuned MySQL stored procedures, triggers, and queries supporting transactional CRUD operations and reporting.</li>
-                          <li>Actively participated in Agile sprint planning, code reviews, cross-functional debugging, and QA testing for stable releases.</li>
+                          <li>Built 4+ employee-management modules using .NET Core, Angular, and MySQL, released to production for 100+ internal users.</li>
+                          <li>Designed 12+ secure REST APIs and service layers in .NET Core with role-based access control (RBAC), keeping average response times under 200 ms.</li>
+                          <li>Created 15+ Angular reactive forms and reusable dashboard components with client-side validation, reducing form submission errors by ~30%.</li>
+                          <li>Wrote and tuned 10+ MySQL stored procedures, triggers, and queries for transactional CRUD operations, cutting report generation time by ~35%.</li>
+                          <li>Worked across 12+ Agile sprints with peer code reviews and QA testing, resolving 25+ bugs before release.</li>
+                        </ul>
+                      </div>
+                      <div className="job-entry">
+                        <div className="entry-header">
+                          <span className="title">Upskilling: Python Full Stack Training &amp; Salesforce</span>
+                          <span className="date">May 2026 – Nov 2026</span>
+                        </div>
+                        <ul className="bullets">
+                          <li>Studied Salesforce platform fundamentals after the internship, to broaden my skills beyond the .NET and React stack.</li>
+                          <li>Attended Python Full Stack training at Codegnan Institute, strengthening Python, Flask, MySQL, and modern frontend skills.</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Section: Key Projects */}
+                    <div className="paper-section">
+                      <h2 className="section-heading">Key Projects</h2>
+                      <div className="job-entry" style={{ marginBottom: '0.85rem' }}>
+                        <div className="entry-header">
+                          <span className="title">
+                            OmniNote AI: Multimodal Meeting Notes Summarizer{' '}
+                            <a 
+                              href="https://github.com/Nivedreddy6/Meeting-Notes-Summarizer-from-Audio" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline', marginLeft: '6px' }}
+                            >
+                              [GitHub]
+                            </a>
+                          </span>
+                          <span className="date">React · Node.js · Vite · Gemini 2.5 Flash · Web Audio API · Python</span>
+                        </div>
+                        <ul className="bullets">
+                          <li>Built a full-stack meeting intelligence app that sends raw audio directly to Gemini in a single pass, producing speaker diarization, sentiment analysis, and structured JSON output without a separate speech-to-text step.</li>
+                          <li>Developed a lightweight Node.js proxy handling audio uploads up to 100 MB in memory with no disk storage, enforcing a strict JSON schema, and offering 5 customizable meeting personas.</li>
+                          <li>Delivered a React front end with live audio visualization, action-item checklists, one-click PDF/Markdown export, a grounded Q&amp;A copilot, and a headless Python CLI.</li>
+                        </ul>
+                      </div>
+                      <div className="job-entry" style={{ marginBottom: '0.85rem' }}>
+                        <div className="entry-header">
+                          <span className="title">
+                            Job Sphere Studio (HirePulse): Recruitment &amp; ATS Platform{' '}
+                            <a 
+                              href="https://flask-five-mauve.vercel.app/" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline', marginLeft: '6px' }}
+                            >
+                              [Live Demo]
+                            </a>
+                            <a 
+                              href="https://github.com/Nivedreddy6/Flask" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline', marginLeft: '6px' }}
+                            >
+                              [GitHub]
+                            </a>
+                          </span>
+                          <span className="date">Python · Flask · React · MySQL · REST APIs · SMTP</span>
+                        </div>
+                        <ul className="bullets">
+                          <li>Built an end-to-end applicant tracking system: relational schema, Flask REST API, and React front end with RBAC and secure sessions.</li>
+                          <li>Implemented a 5-stage Kanban pipeline (Applied, Screening, Interview, Offer, Hired) with real-time status updates so recruiters can track candidates at a glance.</li>
+                          <li>Automated interview scheduling by sending calendar-ready HTML invites through Python smtplib, removing manual email coordination.</li>
+                          <li>Scored 91 for Performance, 93 for Accessibility, and 96 for Best Practices in Lighthouse audits of the live deployment.</li>
+                        </ul>
+                      </div>
+                      <div className="job-entry" style={{ marginBottom: '0.85rem' }}>
+                        <div className="entry-header">
+                          <span className="title">
+                            Library Management System{' '}
+                            <a 
+                              href="https://library-management-six-silk.vercel.app/" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline', marginLeft: '6px' }}
+                            >
+                              [Live Demo]
+                            </a>
+                            <a 
+                              href="https://github.com/Nivedreddy6/LibraryManagement" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline', marginLeft: '6px' }}
+                            >
+                              [GitHub]
+                            </a>
+                          </span>
+                          <span className="date">React · Redux Toolkit · React Router · Axios · Vite · Vercel</span>
+                        </div>
+                        <ul className="bullets">
+                          <li>Built a responsive single-page app with centralized state in Redux Toolkit, persisted state, and protected routes.</li>
+                          <li>Implemented debounced catalog search with multi-parameter filtering and full CRUD for books and members.</li>
+                          <li>Integrated REST APIs via Axios with error handling and confirmation modals; deployed on Vercel with CI/CD.</li>
+                          <li>Scored 99 for Performance and 96 for Best Practices in Lighthouse audits of the live deployment.</li>
+                        </ul>
+                      </div>
+                      <div className="job-entry">
+                        <div className="entry-header">
+                          <span className="title">Additional Projects</span>
+                        </div>
+                        <ul className="bullets">
+                          <li>
+                            <strong>CRM Database System</strong>{' '}
+                            <a 
+                              href="https://github.com/Nivedreddy6/Mysql" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline' }}
+                            >
+                              [GitHub]
+                            </a>
+                            : Designed a normalized 3NF MySQL schema for customers, orders, and sales, with triggers and optimized stored procedures for reporting.
+                          </li>
+                          <li>
+                            <strong>ZapBite, hackathon project</strong> (AI food delivery and restaurant logistics platform){' '}
+                            <a 
+                              href="https://zap-bite.vercel.app/" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline' }}
+                            >
+                              [Live Demo]
+                            </a>{' '}
+                            <a 
+                              href="https://github.com/Nivedreddy6/ZapBite" 
+                              target="_blank" 
+                              rel="noopener noreferrer" 
+                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline' }}
+                            >
+                              [GitHub]
+                            </a>
+                            : Built a full-stack app with React, Node.js/Express, Google Maps live tracking, SMS OTP verification, multi-role portals, and an AI food assistant.
+                          </li>
                         </ul>
                       </div>
                     </div>
@@ -2227,132 +2636,11 @@ function App() {
                       <div className="edu-entry">
                         <div className="entry-header">
                           <span className="title">Master of Computer Applications (MCA)</span>
-                          <span className="institution">Vignan's Foundation for Science, Technology & Research</span>
+                          <span className="date">CGPA: 7.33/10</span>
                         </div>
                         <div className="meta-row">
-                          <span>CGPA: 7.33 / 10.0</span> | <span>Graduated 2025</span>
+                          <span>Vignan's Foundation for Science, Technology &amp; Research, 2025</span>
                         </div>
-                      </div>
-                    </div>
-
-                    {/* Section: Skills */}
-                    <div className="paper-section">
-                      <h2 className="section-heading">Technical Skills</h2>
-                      <div className="skills-row">
-                        <strong>Languages & Core:</strong>
-                        <div className="skills-pills-container">
-                          <span className="skill-pill">Python</span>
-                          <span className="skill-pill">JavaScript (ES6+)</span>
-                          <span className="skill-pill">C#</span>
-                          <span className="skill-pill">SQL</span>
-                          <span className="skill-pill">OOP</span>
-                          <span className="skill-pill">Data Structures</span>
-                        </div>
-                      </div>
-                      <div className="skills-row">
-                        <strong>Backend & APIs:</strong>
-                        <div className="skills-pills-container">
-                          <span className="skill-pill">Django</span>
-                          <span className="skill-pill">DRF</span>
-                          <span className="skill-pill">Flask</span>
-                          <span className="skill-pill">Node.js</span>
-                          <span className="skill-pill">Express.js</span>
-                          <span className="skill-pill">.NET Core</span>
-                          <span className="skill-pill">REST APIs</span>
-                          <span className="skill-pill">WebSockets</span>
-                          <span className="skill-pill">RBAC</span>
-                        </div>
-                      </div>
-                      <div className="skills-row">
-                        <strong>Frontend & Mobile:</strong>
-                        <div className="skills-pills-container">
-                          <span className="skill-pill">React.js</span>
-                          <span className="skill-pill">React Native</span>
-                          <span className="skill-pill">Angular</span>
-                          <span className="skill-pill">Redux Toolkit</span>
-                          <span className="skill-pill">React Router</span>
-                          <span className="skill-pill">HTML5</span>
-                          <span className="skill-pill">CSS3</span>
-                          <span className="skill-pill">Vite</span>
-                        </div>
-                      </div>
-                      <div className="skills-row">
-                        <strong>Databases & ORM:</strong>
-                        <div className="skills-pills-container">
-                          <span className="skill-pill">PostgreSQL</span>
-                          <span className="skill-pill">MySQL</span>
-                          <span className="skill-pill">SQLite</span>
-                          <span className="skill-pill">SQLAlchemy</span>
-                          <span className="skill-pill">3NF Relational Modeling</span>
-                          <span className="skill-pill">Stored Procedures</span>
-                        </div>
-                      </div>
-                      <div className="skills-row">
-                        <strong>Tools & Workflow:</strong>
-                        <div className="skills-pills-container">
-                          <span className="skill-pill">Docker</span>
-                          <span className="skill-pill">Git</span>
-                          <span className="skill-pill">GitHub</span>
-                          <span className="skill-pill">VS Code</span>
-                          <span className="skill-pill">Visual Studio</span>
-                          <span className="skill-pill">Vercel</span>
-                          <span className="skill-pill">Postman</span>
-                          <span className="skill-pill">Agile/Scrum</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Section: Key Projects */}
-                    <div className="paper-section">
-                      <h2 className="section-heading">Key Projects</h2>
-                      <div className="job-entry" style={{ marginBottom: '0.8rem' }}>
-                        <div className="entry-header">
-                          <span className="title">Pulse Workspace – Enterprise Multi-Tenant SaaS Platform</span>
-                          <span className="date">Django 6 · DRF · PostgreSQL · Docker</span>
-                        </div>
-                        <ul className="bullets">
-                          <li>Architected multi-tenant SaaS platform in Django 6 enforcing strict data isolation at ORM layers.</li>
-                          <li>Engineered granular RBAC with custom DRF permission guards and immutable audit logging engine.</li>
-                        </ul>
-                      </div>
-                      <div className="job-entry" style={{ marginBottom: '0.8rem' }}>
-                        <div className="entry-header">
-                          <span className="title">
-                            ZapBite – AI-Powered Food Delivery & Logistics Platform{' '}
-                            <a 
-                              href="https://zap-bite.vercel.app/" 
-                              target="_blank" 
-                              rel="noopener noreferrer" 
-                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline', marginLeft: '6px' }}
-                            >
-                              [Live Demo]
-                            </a>
-                          </span>
-                          <span className="date">React 19 · Node.js · WebSockets · Gemini AI</span>
-                        </div>
-                        <ul className="bullets">
-                          <li>Full-stack food delivery ecosystem with WebSockets powering 4 synchronized real-time portals.</li>
-                          <li>Integrated GPS telemetry with live polyline routing, dynamic ETA countdowns, and Gemini 2.5 Flash concierge.</li>
-                        </ul>
-                      </div>
-                      <div className="job-entry" style={{ marginBottom: '0.8rem' }}>
-                        <div className="entry-header">
-                          <span className="title">
-                            Job Sphere Studio – Recruitment & ATS Platform{' '}
-                            <a 
-                              href="https://flask-five-mauve.vercel.app/" 
-                              target="_blank" 
-                              rel="noopener noreferrer" 
-                              style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', textDecoration: 'underline', marginLeft: '6px' }}
-                            >
-                              [Live Demo]
-                            </a>
-                          </span>
-                          <span className="date">Python 3.12 · Flask 3.0 · React 19 · SQLAlchemy</span>
-                        </div>
-                        <ul className="bullets">
-                          <li>Built end-to-end ATS with interactive 5-stage Kanban pipeline and automated calendar-ready email invites.</li>
-                        </ul>
                       </div>
                     </div>
 
@@ -2360,9 +2648,7 @@ function App() {
                     <div className="paper-section last">
                       <h2 className="section-heading">Certifications</h2>
                       <ul className="bullets">
-                        <li><strong>Python Programming</strong> – Codegnan Training Institute</li>
-                        <li><strong>MySQL Database Administration</strong> – Codegnan Training Institute</li>
-                        <li><strong>Modern Frontend Development</strong> – Codegnan Training Institute</li>
+                        <li><strong>Codegnan Training Institute:</strong> Generative AI, Data Structures &amp; Algorithms, Python, Flask, MySQL Administration, Modern Frontend Development</li>
                       </ul>
                     </div>
                   </div>
@@ -2648,6 +2934,16 @@ function App() {
             
             <div className="modal-banner">
               <div className="modal-banner-graphic">
+                {selectedProject === 'omninote' && (
+                  <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100%" height="100%" fill="rgba(99, 102, 241, 0.06)" />
+                    <path d="M0 100 Q50 55, 100 100 T200 100 T300 100 T400 100" stroke="var(--accent-cyan)" strokeWidth="1.5" fill="none" opacity="0.5" className="modal-wave-line-1" />
+                    <path d="M0 100 Q50 145, 100 100 T200 100 T300 100 T400 100" stroke="var(--accent-purple)" strokeWidth="1.5" fill="none" opacity="0.4" className="modal-wave-line-2" />
+                    <circle cx="200" cy="100" r="36" fill="none" stroke="var(--accent-cyan)" strokeWidth="1" strokeDasharray="6 3" className="modal-rotate-circle-inner" />
+                    <circle cx="200" cy="100" r="56" fill="none" stroke="var(--accent-purple)" strokeWidth="1" strokeDasharray="10 4" className="modal-rotate-circle-outer" />
+                    <path d="M200 80 C202 92, 208 98, 220 100 C208 102, 202 108, 200 120 C198 108, 192 102, 180 100 C192 98, 198 92, 200 80 Z" fill="var(--accent-purple)" opacity="0.85" />
+                  </svg>
+                )}
                 {selectedProject === 'pulse' && (
                   <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="100%" height="100%" fill="rgba(99, 102, 241, 0.06)" />
